@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker compose build
+
+      - name: Environment check
+        run: docker compose run --rm lab python scripts/check_env.py
+
+      - name: Execute notebooks 01-04
+        run: docker compose run --rm lab bash -c "scripts/run_notebooks.sh notebooks/0[1-4]*.ipynb"
+
+      # Notebook 05 uses the Qiskit API. Remove `continue-on-error` once it is green in your repo.
+      - name: Execute notebook 05 (Qiskit)
+        # continue-on-error: true
+        run: docker compose run --rm lab bash -c "scripts/run_notebooks.sh notebooks/05*.ipynb"

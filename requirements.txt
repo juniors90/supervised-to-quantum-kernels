@@ -1,0 +1,18 @@
+# --- Scientific stack -------------------------------------------------------
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+nbformat>=5.9
+
+# --- Jupyter ----------------------------------------------------------------
+jupyterlab>=4.1,<5
+ipykernel>=6.29
+
+# --- Quantum (IBM Qiskit) ---------------------------------------------------
+# zz_feature_map() (function form) requires Qiskit >= 2.1
+qiskit>=2.1,<3
+qiskit-ibm-runtime>=0.40,<1
+pylatexenc>=2.10          # needed by circuit.draw("mpl")

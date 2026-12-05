@@ -1,0 +1,19 @@
+services:
+  lab:
+    build:
+      context: .
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+        HOST_GID: ${HOST_GID:-1000}
+    image: supervised-to-quantum-kernels:latest
+    container_name: sqk-lab
+    ports:
+      # Bound to localhost only: JupyterLab is NOT exposed to your network.
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
+    environment:
+      - JUPYTER_TOKEN=${JUPYTER_TOKEN:-quantum}
+      - IBM_QUANTUM_TOKEN=${IBM_QUANTUM_TOKEN:-}
+    volumes:
+      - ./notebooks:/workspace/notebooks
+      - ./scripts:/workspace/scripts
+    restart: unless-stopped
