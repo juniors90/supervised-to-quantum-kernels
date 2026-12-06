@@ -1,0 +1,26 @@
+# --- Extra libraries for notebooks/notes ------------------------------------
+# Installed on top of requirements.txt when INSTALL_NOTES=1 (the default).
+# The Dockerfile also installs the `graphviz` system package (the `dot` program).
+
+# Gradient boosting (demos 10 and 12)
+xgboost>=3.0
+
+# Recommender systems (demo 11). Prebuilt wheels exist for Python 3.12 (x86_64 and arm64).
+scikit-surprise>=1.1.4
+
+# Neural networks (demo 6). Keras 3 needs a backend; we use TensorFlow.
+# tensorflow-cpu has no Linux arm64 wheels, so arm64 uses the regular tensorflow package.
+keras>=3.10
+tensorflow-cpu>=2.19; platform_machine == "x86_64" or platform_machine == "AMD64"
+tensorflow>=2.19; platform_machine == "aarch64" or platform_machine == "arm64"
+keras-visualizer>=3.2
+pydot>=3.0                # needed by keras.utils.plot_model
+
+# Python wrapper for Graphviz (demos 6, 8, 9, 10); the `dot` program comes from apt
+graphviz>=0.20
+
+# HDF5 reader used by mlutils.py (demos 3, 4 and 6)
+h5py>=3.10
+
+# Aer simulator with noise models (demo 5)
+qiskit-aer>=0.17,<1

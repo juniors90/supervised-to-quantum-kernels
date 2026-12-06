@@ -1,0 +1,128 @@
+{
+  "_comment": "What each notebook in this folder needs. Read by scripts/run_notes.py (see notebooks/notes/README.md). Paths are relative to the folders listed in data_search_path. Notebooks that are not listed here run with no prerequisites.",
+  "exclude_dirs": [
+    "course"
+  ],
+  "data_search_path": [
+    ".",
+    "course"
+  ],
+  "notebooks": {
+    "demo_1_linear_regression.ipynb": {
+      "note": "scikit-learn only"
+    },
+    "demo_2_logistic_regression.ipynb": {
+      "note": "scikit-learn only"
+    },
+    "demo_3_perceptron.ipynb": {
+      "requires": [
+        "mlutils.py"
+      ],
+      "modules": [
+        "h5py"
+      ],
+      "note": "needs mlutils.py (course helper module)"
+    },
+    "demo_4_svm.ipynb": {
+      "requires": [
+        "mlutils.py"
+      ],
+      "modules": [
+        "h5py"
+      ],
+      "note": "needs mlutils.py (course helper module)"
+    },
+    "demo_5_kernels.ipynb": {
+      "modules": [
+        "qiskit",
+        "qiskit_aer",
+        "qiskit_ibm_runtime"
+      ],
+      "note": "Qiskit quantum kernels; the real-hardware cell is off by default (RUN_ON_HARDWARE = False)"
+    },
+    "demo_6_neural_networks.ipynb": {
+      "requires": [
+        "mlutils.py",
+        "demo_6_dataset/train_catvnoncat.h5",
+        "demo_6_dataset/test_catvnoncat.h5"
+      ],
+      "modules": [
+        "keras",
+        "tensorflow",
+        "keras_visualizer",
+        "pydot",
+        "graphviz",
+        "h5py"
+      ],
+      "programs": [
+        "dot"
+      ],
+      "network": true,
+      "note": "downloads MNIST through Keras on first run; writes images/*.png"
+    },
+    "demo_7_naive_bayes.ipynb": {
+      "requires": [
+        "demo_7_dataset/spam_or_ham.txt"
+      ],
+      "note": "spam dataset from the course"
+    },
+    "demo_8_trees.ipynb": {
+      "modules": [
+        "graphviz"
+      ],
+      "programs": [
+        "dot"
+      ],
+      "network": true,
+      "note": "downloads California housing through scikit-learn on first run"
+    },
+    "demo_9_random_forest.ipynb": {
+      "modules": [
+        "graphviz",
+        "seaborn"
+      ],
+      "programs": [
+        "dot"
+      ],
+      "note": "one cell displays the picture images/confusion_matrix.png from the course folder; without it that cell raises FileNotFoundError, which is expected and accepted",
+      "expected_errors": [
+        {
+          "cell_contains": "confusion_matrix.png",
+          "ename": "FileNotFoundError"
+        }
+      ]
+    },
+    "demo_10_boosting.ipynb": {
+      "modules": [
+        "xgboost",
+        "graphviz"
+      ],
+      "programs": [
+        "dot"
+      ],
+      "network": true,
+      "note": "downloads California housing through scikit-learn on first run"
+    },
+    "demo_11_Recommender_systems.ipynb": {
+      "requires": [
+        "demo_11_dataset/BX-Users.csv",
+        "demo_11_dataset/BX-Book-Ratings.csv"
+      ],
+      "modules": [
+        "surprise"
+      ],
+      "note": "Book-Crossing dataset (large); not redistributed here"
+    },
+    "demo_12_ML_practices.ipynb": {
+      "requires": [
+        "demo_12_dataset/train.csv",
+        "demo_12_dataset/test.csv"
+      ],
+      "modules": [
+        "xgboost",
+        "seaborn"
+      ],
+      "note": "Kaggle Titanic train.csv and test.csv"
+    }
+  }
+}

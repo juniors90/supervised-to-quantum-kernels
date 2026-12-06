@@ -5,6 +5,7 @@ services:
       args:
         HOST_UID: ${HOST_UID:-1000}
         HOST_GID: ${HOST_GID:-1000}
+        INSTALL_NOTES: ${INSTALL_NOTES:-1}   # 0 = skip the extras used by notebooks/notes
     image: supervised-to-quantum-kernels:latest
     container_name: sqk-lab
     ports:

@@ -1,0 +1,10 @@
+# Pictures that demo 6 generates when you run it
+images/keras_visualizer
+images/keras_visualizer.png
+images/model.png
+images/mnist_model.png
+# Graphviz sources and other leftovers
+*.gv
+*.gv.*
+.ipynb_checkpoints/
+__pycache__/
