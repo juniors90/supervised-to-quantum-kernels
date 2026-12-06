@@ -8,3 +8,5 @@ images/mnist_model.png
 *.gv.*
 .ipynb_checkpoints/
 __pycache__/
+course/
+demo_*_dataset
